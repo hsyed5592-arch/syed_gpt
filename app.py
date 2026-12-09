@@ -11,16 +11,17 @@ from streamlit.errors import StreamlitSecretNotFoundError
 
 APP_DIR = Path(__file__).resolve().parent
 CHATS_DIR = APP_DIR / "chats"
+APP_NAME = "syed-GPT"
 MODELS = {
     "GPT-4o mini": "openai/gpt-4o-mini",
     "Gemini 2.5 Flash": "google/gemini-2.5-flash",
 }
 DEFAULT_SYSTEM_PROMPT = (
-    "You are syed-GPT, a helpful, clear, and friendly AI assistant. "
+    f"You are {APP_NAME}, a helpful, clear, and friendly AI assistant. "
     "Answer accurately, and say when you are unsure."
 )
 
-st.set_page_config(page_title="syed-GPT", page_icon="💬", layout="centered")
+st.set_page_config(page_title=APP_NAME, page_icon="💬", layout="centered")
 
 
 def now_iso():
@@ -124,7 +125,7 @@ if st.session_state.active_chat_id not in st.session_state.chats:
     else:
         create_chat()
 
-st.title("syed-GPT")
+st.title(APP_NAME)
 st.caption("A friendly AI chat powered by OpenRouter")
 
 with st.sidebar:
@@ -176,7 +177,7 @@ with st.sidebar:
 
     st.subheader("System prompt")
     st.text_area(
-        "Tell syed-GPT how to respond",
+        f"Tell {APP_NAME} how to respond",
         key="system_prompt_draft",
         height=120,
         label_visibility="collapsed",
@@ -195,7 +196,7 @@ for message in current_chat["messages"]:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-prompt = st.chat_input("Message syed-GPT")
+prompt = st.chat_input(f"Message {APP_NAME}")
 if prompt:
     current_chat["messages"].append({"role": "user", "content": prompt})
     current_chat["updated_at"] = now_iso()

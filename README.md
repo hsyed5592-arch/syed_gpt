@@ -1,6 +1,6 @@
 # syed-GPT
 
-A beginner-friendly ChatGPT-style app built with Streamlit and OpenRouter. Choose GPT-4o mini or Gemini 2.5 Flash, save multiple conversations locally, and adjust the system prompt and response settings. The app uses hosted models through OpenRouter; it does not train or host its own AI model.
+A beginner-friendly ChatGPT-style app called **syed-GPT**, built with Streamlit and OpenRouter. Choose GPT-4o mini or Gemini 2.5 Flash, save multiple conversations locally, and adjust the system prompt and response settings. The app uses hosted models through OpenRouter; it does not train or host its own AI model.
 
 ## Features
 
